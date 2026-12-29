@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetDefend: Packet Rush</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #090d16;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .hud, .bar {
+      width: 820px;
+      max-width: 100%;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #111827;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .hud { justify-content: space-between; font-weight: bold; }
+    .hud-group { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .boss-badge { color: #fca5a5; background: #2a1215; border: 1px solid #ef4444; padding: 3px 8px; border-radius: 5px; }
+    button {
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.active { border-color: #22c55e; background: #132a1e; }
+    .cons-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 12px;
+      min-width: 180px;
+    }
+    .cons-box small { display: block; color: #9ca3af; margin: 2px 0 6px; }
+    #game-container {
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-group">
+      <span id="hud-bandwidth">Banda: 210 MB/s</span>
+      <span id="hud-integrity">Servidor: 100 / 100 HP</span>
+      <span id="hud-def">Defesa SRV: 0</span>
+      <span id="hud-towers">Torres: 0 / 7</span>
+      <span id="hud-wave">Onda: 1</span>
+      <span class="boss-badge" id="hud-boss" style="display:none;">BOSS</span>
+    </div>
+    <div class="hud-group">
+      <button id="btn-speed">Velocidade: 1x</button>
+      <button id="btn-pause">Pausar</button>
+      <button id="btn-restart">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <div class="bar">
+    <button class="tower-btn active" data-tower="firewall">Firewall (65)</button>
+    <button class="tower-btn" data-tower="ids">IDS/IPS (85)</button>
+    <button class="tower-btn" data-tower="dpi">DPI (120)</button>
+    <button class="tower-btn" data-tower="comm">Torre Comm (80)</button>
+  </div>
+
+  <div class="bar" id="inspector-bar">
+    <span id="inspector-info">Clique em uma torre colocada para ver stats, upar (até Nv. 5), reparar ou vender.</span>
+    <button id="btn-upg" style="display:none;">Upgrade</button>
+    <button id="btn-rep" style="display:none;">Reparar</button>
+    <button id="btn-sell" style="display:none;">Vender</button>
+  </div>
+
+  <div class="bar" id="server-upgrades-bar">
+    <strong>Servidor:</strong>
+    <button id="btn-srv-filter">Filtro Global (190)</button>
+    <button id="btn-srv-cap">+2 Torres (95)</button>
+    <button id="btn-srv-bounty">+15% Abate (90)</button>
+    <button id="btn-srv-hp">+25 HP SRV (90)</button>
+    <button id="btn-srv-def">+3 Def SRV (90)</button>
+  </div>
+
+  <div class="bar" id="consumables-bar"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
